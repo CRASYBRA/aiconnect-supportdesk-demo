@@ -136,12 +136,17 @@ test('the keyboard reaches the content, the search and an article', async ({ pag
   await expect(page.locator('#artigo-pc-lento')).toHaveAttribute('open', '');
 });
 
-test('nothing overflows sideways', async ({ page }) => {
-  await page.goto('/');
+// From the narrowest phone to a small laptop, on top of the two viewports of the projects.
+for (const width of [320, 360, 768, 1024]) {
+  test(`nothing overflows sideways at ${width}px`, async ({ page }, testInfo) => {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto('/');
 
-  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
-  expect(overflow).toBeLessThanOrEqual(0);
-});
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    expect(overflow).toBeLessThanOrEqual(0);
+    await page.screenshot({ path: testInfo.outputPath('view.png') });
+  });
+}
 
 test('animations are turned off for a visitor who asks for less motion', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });

@@ -587,3 +587,10 @@ main,
     --aic-inline-height: 76vh;
   }
 }
+
+/* On the narrowest phones the menu takes two rows: a header that stayed would cover a fifth of the screen. */
+@media (max-width: 380px) {
+  .topbar {
+    position: static;
+  }
+}
