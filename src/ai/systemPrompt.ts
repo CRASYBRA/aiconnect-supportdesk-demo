@@ -18,5 +18,4 @@ export const SUGGESTIONS = [
 
 export const TOOL_LABELS = {
   search_faq: 'Consultando a base de conhecimento',
-  get_article: 'Abrindo o artigo',
 };

@@ -249,6 +249,7 @@ describe('assistant', () => {
     const chat = within(screen.getByRole('log'));
     await waitFor(() => expect(chat.getByText('Confira os cabos.')).toBeInTheDocument());
     expect(chat.getByText('Ainda precisa de ajuda?')).toBeInTheDocument();
+    expect(chat.getByText('Artigos consultados:')).toBeInTheDocument();
     await user.click(chat.getByRole('button', { name: 'Impressora aparece offline' }));
     expect(document.getElementById('artigo-impressora-offline')).toHaveAttribute('open');
 

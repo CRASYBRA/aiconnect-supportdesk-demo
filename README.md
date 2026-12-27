@@ -144,12 +144,12 @@ The phone picture of the assistant uses the test wallet too.
 
 ## Honest limitations
 
-- **The real AI path is not verified by the automated tests.** A real wallet, a real account and a real free answer need a person in a normal browser.
+- **The real AI path is not covered by automated tests.** It was checked by hand: a free answer on the live site, in Brave on Windows, searched the knowledge base, opened the article and answered in Portuguese with its steps. The wallet and the sign-in paths have not been tried with a real account.
 - **The model can be wrong.** The system prompt and the guards ask it to answer from the articles. They cannot force it.
 - **No backend.** A ticket stays in the visitor's browser. The shop receives nothing unless the visitor copies it or, with a WhatsApp number configured, sends it.
 - **The knowledge base was written for this demo** around common support cases. It is not an export of a real ticket history, and a technician should review it before real use.
 - **Free answers** go to free models whose providers may train on the text. The page warns visitors about this when a site key is set.
-- **Browsers.** Tested in Chromium (desktop and emulated Pixel 7). Not tested on Firefox, Safari, real phones or by hand with a screen reader.
+- **Browsers.** Automated tests run in Chromium (desktop and emulated Pixel 7). Not tested on Firefox, Safari, real phones or by hand with a screen reader.
 - **Weight.** The main script is about 170 kB gzipped, plus 68 kB for React. A lighter first load would mean loading the chat only when the visitor reaches it.
 
 ## License

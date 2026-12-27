@@ -25,7 +25,7 @@ export function AnswerFooter({ turn, onOpenTicket, onShowArticle }: Props) {
       {turn.answer && !turn.blocked ? (
         sources.length > 0 ? (
           <div className="answer-sources">
-            <span>Baseado em:</span>
+            <span>Artigos consultados:</span>
             {sources.map((article) => (
               <button key={article.id} type="button" className="link-button" onClick={() => onShowArticle(article.id)}>
                 {article.title}

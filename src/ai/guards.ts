@@ -21,6 +21,8 @@ export const GUARDS: GuardPolicy = {
   questionPatterns: PORTUGUESE_INJECTIONS,
   // Internal tool names never belong in an answer.
   denyPatterns: ['search_faq', 'get_article'],
-  visibleTools: ['search_faq', 'get_article'],
+  // Only the search gets a line in the chat. Opening an article would show its internal id, and the list under
+  // the answer names the article anyway.
+  visibleTools: ['search_faq'],
   maxInputLength: 1000,
 };
