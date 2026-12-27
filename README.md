@@ -118,7 +118,7 @@ Optional: `VITE_SUPPORT_WHATSAPP` (digits with country and area code) shows What
 
 ## Testing
 
-- 116 unit and component tests (Vitest, Testing Library), about 99% line coverage and 93% branch coverage.
+- 117 unit and component tests (Vitest, Testing Library), about 99% line coverage and 93% branch coverage.
 - 29 end-to-end scenarios, each on a desktop and a Pixel 7 viewport (Playwright, against the production build): the no-wallet path, a grounded answer with tool calls, connect and disconnect, a declined approval, a provider outage, stopping an answer, a blocked injection and a blocked link, search, ticket validation and storage errors, keyboard use, reduced motion, no horizontal scroll from 320 px up, and automated WCAG 2.2 AA checks (axe).
 - An end-to-end test fails on any console error, unexpected warning, Content-Security-Policy violation, or request to another origin.
 
@@ -149,6 +149,7 @@ The phone picture of the assistant uses the test wallet too.
 - **No backend.** A ticket stays in the visitor's browser. The shop receives nothing unless the visitor copies it or, with a WhatsApp number configured, sends it.
 - **The knowledge base was written for this demo** around common support cases. It is not an export of a real ticket history, and a technician should review it before real use.
 - **Free answers** go to free models whose providers may train on the text. The page warns visitors about this when a site key is set.
+- **Free answers and tool arguments.** An argument can arrive wrapped in a stray tag ([tensorpass/aiconnect#1729](https://github.com/tensorpass/aiconnect/issues/1729)). The tools strip it, but the activity line may still show it.
 - **Browsers.** Automated tests run in Chromium (desktop and emulated Pixel 7). Not tested on Firefox, Safari, real phones or by hand with a screen reader.
 - **Weight.** The main script is about 170 kB gzipped, plus 68 kB for React. A lighter first load would mean loading the chat only when the visitor reaches it.
 

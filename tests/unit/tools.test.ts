@@ -27,6 +27,13 @@ describe('faqTools', () => {
     expect((await call('get_article', { artigo: 'nope' })).found).toBe(false);
   });
 
+  // Seen on free answers (tensorpass/aiconnect#1729): the argument arrives behind a tag and a line break.
+  it('reads an argument that arrives with a stray value tag', async () => {
+    expect((await call('get_article', { artigo: '<value#d5b6c149>\nbackup' })).article.id).toBe('backup');
+    const result = await call('search_faq', { busca: '<value#d5b6c149>\ninstalar office</value>' });
+    expect(result.articles[0].id).toBe('office-instalar');
+  });
+
   it.each([[undefined], [42], [{}]])('treats a non text query (%s) as no match', async (query) => {
     expect((await call('search_faq', { busca: query })).found).toBe(false);
   });

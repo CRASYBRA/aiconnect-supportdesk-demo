@@ -35,7 +35,11 @@ function toResult({ id, category, title, symptoms, steps, caution, escalateWhen,
   return { id, category: categoryLabel(category), title, symptoms, steps, caution, escalateWhen, links };
 }
 
-const text = (value: unknown) => (typeof value === 'string' ? value.slice(0, 300) : '');
+// Some models on the free answers put a tag such as <value#d5b6c149> around an argument
+// (tensorpass/aiconnect#1729), which would turn an article id into an unknown one.
+const STRAY_TAG = /<\/?value[^>]{0,40}>/gi;
+
+const text = (value: unknown) => (typeof value === 'string' ? value.replace(STRAY_TAG, ' ').trim().slice(0, 300) : '');
 
 export const faqTools: ToolSource = {
   listTools: async () => DEFINITIONS,
