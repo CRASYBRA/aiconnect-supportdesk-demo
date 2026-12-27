@@ -117,7 +117,7 @@ Optional: `VITE_SUPPORT_WHATSAPP` (digits with country and area code) shows What
 ## Testing
 
 - 116 unit and component tests (Vitest, Testing Library), about 99% line coverage and 93% branch coverage.
-- 26 end-to-end scenarios, each on a desktop and a Pixel 7 viewport (Playwright, against the production build): the no-wallet path, a grounded answer with tool calls, connect and disconnect, a declined approval, a provider outage, stopping an answer, a blocked injection and a blocked link, search, ticket validation and storage errors, keyboard use, reduced motion, no horizontal scroll, and automated WCAG 2.2 AA checks (axe).
+- 29 end-to-end scenarios, each on a desktop and a Pixel 7 viewport (Playwright, against the production build): the no-wallet path, a grounded answer with tool calls, connect and disconnect, a declined approval, a provider outage, stopping an answer, a blocked injection and a blocked link, search, ticket validation and storage errors, keyboard use, reduced motion, no horizontal scroll from 320 px up, and automated WCAG 2.2 AA checks (axe).
 - An end-to-end test fails on any console error, unexpected warning, Content-Security-Policy violation, or request to another origin.
 
 The AI in these tests is a stand-in for `window.aiwallet`. No test calls a real model.
