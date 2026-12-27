@@ -31,6 +31,8 @@ export default defineConfig({
     environment: 'jsdom',
     include: ['tests/**/*.test.{ts,tsx}'],
     setupFiles: ['tests/setup.ts'],
+    // Same for these: a key or a number in .env.local must not change what is being tested.
+    env: { VITE_TENSORPASS_SITE_KEY: '', VITE_SUPPORT_WHATSAPP: '' },
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],

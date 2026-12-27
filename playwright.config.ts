@@ -21,5 +21,7 @@ export default defineConfig({
     url: 'http://localhost:4173',
     reuseExistingServer: false,
     timeout: 180_000,
+    // The suite tests the page as it is with no configuration, whatever a developer keeps in .env.local.
+    env: { VITE_TENSORPASS_SITE_KEY: '', VITE_SUPPORT_WHATSAPP: '' },
   },
 });
