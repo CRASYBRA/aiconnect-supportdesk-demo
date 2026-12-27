@@ -89,8 +89,8 @@ export const chatCalls = (page: Page) =>
 const EXPECTED_WARNING = /this page has no TensorPass site key/;
 
 /**
- * Every test fails on a console error or warning, on an uncaught exception, and on a request that leaves the
- * page's own origin (which is also blocked, so the tests can never reach a real service).
+ * Every test fails on a console error or warning, on a policy violation, on an uncaught exception, and on a
+ * request that leaves the page's own origin (which is also blocked, so the tests can never reach a real service).
  */
 export const test = base.extend<{ problems: string[] }>({
   problems: [
@@ -103,6 +103,13 @@ export const test = base.extend<{ problems: string[] }>({
         }
       });
       page.on('pageerror', (error) => problems.push(`page error: ${error.message}`));
+      // Something the policy blocked does not always reach the console: the browser's own event does.
+      await page.addInitScript(() => {
+        document.addEventListener('securitypolicyviolation', (event) => {
+          // eslint-disable-next-line no-console -- the console is how the test hears about it
+          console.error(`CSP violation: ${event.violatedDirective} ${event.blockedURI}`);
+        });
+      });
       await page.route(
         (url) => url.origin !== new URL(baseURL!).origin,
         (route) => {

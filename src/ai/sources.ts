@@ -1,5 +1,5 @@
 import type { ToolActivity } from '@tensorpass/aiconnect-react';
-import { z } from 'zod';
+import { z } from '../zod.ts';
 import { articleById, type Article } from '../faq/articles.ts';
 
 const FOUND = z.object({ id: z.string() });

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '../zod.ts';
 import { formatWhatsapp, TICKET_CATEGORIES, URGENCIES, type TicketInput } from './validation.ts';
 
 // Tickets live in this browser only. There is no server, and the page says so.

@@ -1,4 +1,4 @@
-import { z } from 'zod';
+import { z } from '../zod.ts';
 import { CATEGORIES } from '../faq/articles.ts';
 
 export const TICKET_CATEGORIES = [...CATEGORIES.map(({ id, label }) => ({ id, label })), { id: 'outro', label: 'Outro assunto' }];
