@@ -37,11 +37,13 @@ Which path a visitor gets:
 
 ![The connect step shown to a visitor without a wallet](docs/screenshots/no-wallet.png)
 
+> Without a site key. With one, the visitor gets the free answers first and Sign in with TensorPass is offered too.
+
 ## The assistant
 
 ![An answer with the knowledge base lookup, its sources and the escalation card](docs/screenshots/assistant.png)
 
-> This screenshot uses the **test wallet** of the end-to-end suite: the answer text is written in the test. It shows the interface, not the quality of a real model.
+> This screenshot uses the **test wallet** of the end-to-end suite: the answer is the text of the article, played back by the test. It shows the interface, not the quality of a real model.
 
 - **Tools in the browser.** `search_faq` and `get_article` read the bundled knowledge base. A tool source is any object with `listTools` and `callTool`, so there is no MCP server to run (React quickstart, "Try it without a server").
 - **Sources come from tool results, not from the model's words.** The links under an answer are the articles the tools returned. If none was read, the page says the answer did not come from the knowledge base.
@@ -106,15 +108,17 @@ The site works without a key. The key turns on the free answers and Sign in with
 4. **Rebuild or redeploy.** Vite writes the value into the files at build time.
 5. **Check it** by hand, in a normal browser without the wallet: ask a question and look for the free answer count. Automated browsers get no free answers, by design.
 
+With a key, the SDK also tells TensorPass when the page loads and when a visitor connects an AI account (it is how the Explore list works). The footer of the page says so.
+
 Optional: `VITE_SUPPORT_WHATSAPP` (digits with country and area code) shows WhatsApp links. Left empty, the page shows none.
 
 > TensorPass's Explore list does not include shared hosts such as `vercel.app`. The key still works for the chat. A listing needs a domain of your own.
 
 ## Testing
 
-- 115 unit and component tests (Vitest, Testing Library), about 99% line coverage and 94% branch coverage.
+- 116 unit and component tests (Vitest, Testing Library), about 99% line coverage and 93% branch coverage.
 - 26 end-to-end scenarios, each on a desktop and a Pixel 7 viewport (Playwright, against the production build): the no-wallet path, a grounded answer with tool calls, connect and disconnect, a declined approval, a provider outage, stopping an answer, a blocked injection and a blocked link, search, ticket validation and storage errors, keyboard use, reduced motion, no horizontal scroll, and automated WCAG 2.2 AA checks (axe).
-- An end-to-end test fails on any console error, unexpected warning, or request to another origin.
+- An end-to-end test fails on any console error, unexpected warning, Content-Security-Policy violation, or request to another origin.
 
 The AI in these tests is a stand-in for `window.aiwallet`. No test calls a real model.
 
@@ -124,7 +128,8 @@ The AI in these tests is a stand-in for `window.aiwallet`. No test calls a real 
 2. **A Portuguese product needs all four message sets.** The SDK has no Portuguese locale. Replacing only the chat strings leaves English in the connect window and the error messages.
 3. **Tool argument names are user interface.** The chat shows them in the activity line, so they are Portuguese words (`busca`, `artigo`).
 4. **Manual chunking can undo lazy loading.** Grouping the SDK into one chunk pulled parts it loads on demand into the first load.
-5. **Mobile is a different flow.** On touch devices Enter inserts a new line, and a visitor without a wallet is offered the phone app instead of the extension. Testing only a desktop viewport would miss both.
+5. **A policy violation can be silent.** `zod` tries `new Function` to parse faster. The policy refuses it, `zod` catches the error, the console stays clean and every test passed, yet the browser reported a violation. The tests now listen for `securitypolicyviolation`, and `z.config({ jitless: true })` stops the attempt.
+6. **Mobile is a different flow.** On touch devices Enter inserts a new line, and a visitor without a wallet is offered the phone app instead of the extension. Testing only a desktop viewport would miss both.
 
 ![Ticket form on success: saved in this browser, nothing was sent](docs/screenshots/ticket-saved.png)
 
@@ -132,6 +137,8 @@ The AI in these tests is a stand-in for `window.aiwallet`. No test calls a real 
   <img src="docs/screenshots/mobile-home.png" alt="Home page on a phone" width="260">
   <img src="docs/screenshots/mobile-assistant.png" alt="Assistant on a phone" width="260">
 </p>
+
+The phone picture of the assistant uses the test wallet too.
 
 ## Honest limitations
 

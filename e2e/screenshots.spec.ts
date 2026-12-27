@@ -1,3 +1,4 @@
+import { articleById } from '../src/faq/articles.ts';
 import { ask, assistant, expect, installWallet, test } from './fixtures.ts';
 
 // Regenerates the images of the README: SCREENSHOTS=1 npm run e2e -- screenshots
@@ -9,12 +10,11 @@ const FOLDER = 'docs/screenshots';
 // The header follows the scroll: in the picture of one section it would cover the section.
 const STILL_HEADER = '.topbar { position: static !important; }';
 
-const ANSWER = [
-  '1. Confira se a impressora está ligada, com papel e sem aviso no painel.',
-  '2. No Wi-Fi, confirme que ela está na mesma rede do computador.',
-  '3. Em Configurações, abra Impressoras e scanners e desmarque "Usar impressora offline".',
-  '4. Desligue impressora e roteador por 30 segundos e ligue de novo.',
-].join('\n');
+// The words of the article the picture names as its source, so the two cannot disagree.
+const ANSWER = articleById('impressora-offline')!
+  .steps.slice(0, 4)
+  .map((step, index) => `${index + 1}. ${step}`)
+  .join('\n');
 
 test('home', async ({ page, isMobile }) => {
   await page.goto('/');
@@ -26,7 +26,7 @@ test('assistant', async ({ page, isMobile }) => {
   await page.goto('/');
   await ask(page, 'Minha impressora aparece offline');
   await expect(assistant(page).getByRole('button', { name: 'Parar' })).toBeHidden();
-  await expect(assistant(page).getByText('ligue de novo.')).toBeVisible();
+  await expect(assistant(page).getByText('ligue novamente.')).toBeVisible();
   await assistant(page).screenshot({ path: `${FOLDER}/${isMobile ? 'mobile-assistant' : 'assistant'}.png`, style: STILL_HEADER });
 });
 

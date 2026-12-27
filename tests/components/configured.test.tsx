@@ -3,10 +3,15 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 import { AnswerFooter } from '../../src/ai/AnswerFooter.tsx';
+import { Footer } from '../../src/layout/Footer.tsx';
 import { TicketForm } from '../../src/tickets/TicketForm.tsx';
 
-// The page as a shop would set it up: with its real WhatsApp (VITE_SUPPORT_WHATSAPP).
-vi.mock('../../src/config.ts', () => ({ SITE_KEY: undefined, SUPPORT_WHATSAPP: '5511987654321' }));
+// The page as a shop would set it up: with its site key and its real WhatsApp.
+vi.mock('../../src/config.ts', () => ({
+  SITE_KEY: 'tpk_test',
+  SUPPORT_WHATSAPP: '5511987654321',
+  REPOSITORY_URL: 'https://example.com/repo',
+}));
 
 const turn = (patch: Partial<ChatTurn>): ChatTurn => ({ question: 'Sem internet', answer: '', tools: [], ...patch });
 const show = (value: ChatTurn) => render(<AnswerFooter turn={value} onOpenTicket={vi.fn()} onShowArticle={vi.fn()} />);
@@ -31,6 +36,13 @@ describe('AnswerFooter', () => {
       'href',
       `https://wa.me/5511987654321?text=${encodeURIComponent('Preciso de ajuda: Sem internet')}`,
     );
+  });
+});
+
+describe('Footer with a site key', () => {
+  it('says what TensorPass hears about', () => {
+    render(<Footer />);
+    expect(screen.getByText(/O TensorPass é avisado quando esta página carrega/)).toBeInTheDocument();
   });
 });
 

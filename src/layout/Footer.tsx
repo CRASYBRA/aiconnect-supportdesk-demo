@@ -1,4 +1,4 @@
-import { REPOSITORY_URL } from '../config.ts';
+import { REPOSITORY_URL, SITE_KEY } from '../config.ts';
 
 export function Footer() {
   return (
@@ -16,6 +16,7 @@ export function Footer() {
         <p>
           <strong>Privacidade:</strong> não há servidor próprio nem rastreamento nosso. Os chamados ficam no seu
           navegador. As perguntas ao assistente vão para o serviço de IA que responde.
+          {SITE_KEY ? ' O TensorPass é avisado quando esta página carrega e quando uma IA é conectada nela.' : ''}
         </p>
         <ul>
           <li>
