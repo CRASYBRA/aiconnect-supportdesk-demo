@@ -1,5 +1,7 @@
 # SupportDesk AI
 
+**Live demo: <https://aiconnect-supportdesk-demo.vercel.app>**
+
 A support website in Brazilian Portuguese for a small IT shop, with an AI assistant that runs on **each visitor's own AI account** through [TensorPass AI Connect](https://github.com/tensorpass/aiconnect).
 
 Built as a demonstration for a Support Specialist application. The shop, its plans, prices and opening hours are fictional, and the page says so.
@@ -90,7 +92,7 @@ npm run dev                  # http://localhost:5173
 | `npm run e2e` | Builds, serves and tests the site on desktop and mobile viewports |
 | `npm run check` | Lint, tests with coverage, build and end-to-end in a row |
 
-`SCREENSHOTS=1 npm run e2e -- screenshots` (bash) regenerates the images of this README.
+`SCREENSHOTS=1 npm run e2e -- screenshots` (bash) regenerates the images of this README. `E2E_BASE_URL=https://your-site npm run e2e` runs the end-to-end suite against a published copy that has no site key.
 
 ## Site key, step by step
 

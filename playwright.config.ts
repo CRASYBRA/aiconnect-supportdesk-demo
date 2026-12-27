@@ -1,13 +1,16 @@
 import { defineConfig, devices } from '@playwright/test';
 
-// The tests run against the production build, served with the production security headers.
+// The tests run against the production build, served with the production security headers. With E2E_BASE_URL
+// they run against a published copy instead (one built without a site key).
+const published = process.env.E2E_BASE_URL;
+
 export default defineConfig({
   testDir: 'e2e',
   fullyParallel: true,
   forbidOnly: Boolean(process.env.CI),
   reporter: [['list']],
   use: {
-    baseURL: 'http://localhost:4173',
+    baseURL: published ?? 'http://localhost:4173',
     locale: 'pt-BR',
     timezoneId: 'America/Sao_Paulo',
     trace: 'retain-on-failure',
@@ -16,7 +19,7 @@ export default defineConfig({
     { name: 'desktop', use: { ...devices['Desktop Chrome'] } },
     { name: 'mobile', use: { ...devices['Pixel 7'] } },
   ],
-  webServer: {
+  webServer: published ? undefined : {
     command: 'npm run build && npm run preview',
     url: 'http://localhost:4173',
     reuseExistingServer: false,
