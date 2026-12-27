@@ -1,0 +1,34 @@
+/* The palette: ink blue surfaces, amber for actions, sky for links and focus. The --aic-* tokens give the
+   same palette to the AI Connect chat and connect window (theming guide). */
+:root,
+[data-aic-theme='dark'] {
+  --bg: #0a0c13;
+  --surface: #121621;
+  --surface-2: #191e2c;
+  --border: #2a3146;
+  --field-edge: #6b7590;
+  --text: #eef1f8;
+  --muted: #a9b1c6;
+  --accent: #f5b544;
+  --accent-strong: #ffc766;
+  --accent-ink: #1a1206;
+  --link: #8fceff;
+  --ok: #67d9a0;
+  --danger: #ff9a8c;
+  --radius: 18px;
+  --radius-small: 11px;
+  --font: 'Manrope Variable', system-ui, sans-serif;
+
+  --aic-font: var(--font);
+  --aic-ink: var(--text);
+  --aic-muted: var(--muted);
+  --aic-surface: var(--surface);
+  --aic-ground: var(--bg);
+  --aic-border: var(--border);
+  --aic-field-edge: var(--field-edge);
+  --aic-accent: var(--accent);
+  --aic-accent-ink: var(--accent-ink);
+  --aic-focus: var(--link);
+  --aic-danger: var(--danger);
+  --aic-radius: var(--radius);
+}
